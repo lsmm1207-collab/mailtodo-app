@@ -667,14 +667,39 @@ html.dark .ph.phh .sg button.on{box-shadow:0 0 0 1px rgba(120,170,255,.35),0 2px
 .sbu,.sbu .sbn,.sbu small{font-family:'Manrope','Pretendard','Malgun Gothic',system-ui,sans-serif!important}
 .sbu .sbn{font-size:15px;font-weight:700;letter-spacing:-.1px}
 .sbu small{font-size:12px;font-weight:500;letter-spacing:.1px;color:#93A3B8}
+
+/* morning brief popup (Claude) */
+.brf-o{position:fixed;inset:0;background:rgba(9,30,66,.45);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;z-index:100000;animation:cff .15s ease;padding:16px}
+.brf-w{position:relative;width:min(640px,100%);max-height:88vh;display:flex}
+.brf-c{background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(9,30,66,.35);width:100%;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;animation:brfu .2s ease}
+@keyframes brfu{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.brf-h{display:flex;align-items:center;gap:14px;padding:22px 26px 16px;border-bottom:1px solid #E9ECF1}
+.brf-h .cfi{margin:0;flex:none;width:46px;height:46px;border-radius:13px}
+.brf-h .cfi svg{width:24px;height:24px}
+.brf-h h3{margin:0;font-size:19px;font-weight:800;color:#172B4D;line-height:1.3}
+.brf-h small{display:block;font-size:13px;color:#626F86;margin-top:2px;font-weight:500}
+.brf-b{overflow:auto;padding:18px 26px 8px;font-size:14.5px;line-height:1.65;color:#172B4D;user-select:text;-webkit-user-select:text}
+.brf-p{margin:0 0 14px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.brf-p.lead{font-size:15px}.brf-p.lead b{display:block;font-size:16px;font-weight:700;margin-bottom:2px}
+.brf-i{display:flex;gap:12px;background:#F7F8F9;border:1px solid #E9ECF1;border-left:4px solid #0C66E4;border-radius:10px;padding:12px 14px;margin:0 0 10px}
+.brf-n{flex:none;width:24px;height:24px;border-radius:7px;background:#E9F2FF;color:#0747A6;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.brf-i strong{display:block;font-size:15px;font-weight:700;color:#172B4D;line-height:1.45}
+.brf-i p{margin:4px 0 0;font-size:14px;color:#44546F;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.brf-f{padding:14px 26px 22px;display:flex;justify-content:flex-end}
+.brf-f .cfb{width:180px}
+.brf-w .dt-x{position:absolute;right:-12px;top:-12px;width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,#fff,#EEF3FB);color:#44546F;border:1px solid #D5DEEC;box-shadow:0 6px 16px rgba(9,30,66,.30);z-index:5;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .15s,color .15s}
+.brf-w .dt-x:hover{background:#E5493A;border-color:#E5493A;color:#fff;transform:rotate(90deg) scale(1.06)}
+.brf-w .dt-x svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+html.dark .brf-f .ok{filter:invert(1) hue-rotate(180deg)}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <script>
 const DATA = /*__DATA__*/null;
-const TVER='202611271950';
-(function(){try{if(window.top!==window)return;fetch('https://raw.githubusercontent.com/lsmm1207-collab/mailtodo-app/main/template.html?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(s){var m=s.match(/const TVER='(\d+)'/);if(!m||m[1]<=TVER||s.length<20000||s.indexOf('/*__DATA__'+'*/null')<0)return;var j=JSON.stringify(DATA).replace(/</g,'\\u003c');s=s.replace('/*__DATA__'+'*/null',function(){return j;});var f=document.createElement('iframe');f.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;border:0;background:#fff;z-index:99999';f.srcdoc=s;document.body.appendChild(f);}).catch(function(){});}catch(e){}})();
+const BRIEF = /*__BRIEF__*/null;
+const TVER='202612171000';
+(function(){try{if(window.top!==window)return;fetch('https://raw.githubusercontent.com/lsmm1207-collab/mailtodo-app/main/template.html?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(s){var m=s.match(/const TVER='(\d+)'/);if(!m||m[1]<=TVER||s.length<20000||s.indexOf('/*__DATA__'+'*/null')<0)return;var j=JSON.stringify(DATA).replace(/</g,'\\u003c');s=s.replace('/*__DATA__'+'*/null',function(){return j;});if(BRIEF){var bj=JSON.stringify(BRIEF).replace(/</g,'\\u003c');s=s.replace('/*__BRIEF__'+'*/null',function(){return bj;});}var bo=document.querySelector('.brf-o');if(bo)bo.remove();var f=document.createElement('iframe');f.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;border:0;background:#fff;z-index:99999';f.srcdoc=s;document.body.appendChild(f);}).catch(function(){});}catch(e){}})();
 const CHASE = (DATA && DATA.chaseDays) || 4;
 const app = document.getElementById('app');
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -1025,7 +1050,7 @@ function sbHtml(cnt,all){
   return h;
 }
 function topbar(cur){
-  return '<div class="tbr"><div class="bc">'+sv('logo')+'TO DO LIST'+sv('chev')+'<b>'+esc(cur)+'</b></div><div class="sqx">'+sv('srch')+'<input id="q" type="search" value="'+esc(qry)+'" placeholder="검색  ( / 키 )" autocomplete="off" aria-label="검색"></div>'+(DATA?'<span class="syn">메일 갱신 '+esc(DATA.generated)+'</span>':'')+'<button class="ibt" data-act="rf" title="메일 새로 가져오기" aria-label="새로고침">'+sv('ref')+'</button><button class="pbt" data-act="open">'+sv('plus')+'할 일 추가</button>'+(/MailTodoApp\/3/.test(navigator.userAgent)?'<span class="wsep"></span><div class="wc"><button data-act="wmin" title="최소화" aria-label="최소화"><svg viewBox="0 0 16 16"><path d="M3 8.5h10"/></svg></button><button data-act="wmax" title="최대화" aria-label="최대화"><svg class="s1" viewBox="0 0 16 16"><rect x="3.2" y="3.2" width="9.6" height="9.6" rx="1.8"/></svg><svg class="s2" viewBox="0 0 16 16"><rect x="2.8" y="5.4" width="7.8" height="7.8" rx="1.6"/><path d="M5.6 5.4V4.6a1.6 1.6 0 0 1 1.6-1.6h4.2A1.6 1.6 0 0 1 13 4.6v4.2a1.6 1.6 0 0 1-1.6 1.6h-.8"/></svg></button><button data-act="wcls" class="x" title="닫기" aria-label="닫기"><svg viewBox="0 0 16 16"><path d="M3.8 3.8l8.4 8.4M12.2 3.8l-8.4 8.4"/></svg></button></div>':'')+'</div>';
+  return '<div class="tbr"><div class="bc">'+sv('logo')+'TO DO LIST'+sv('chev')+'<b>'+esc(cur)+'</b></div><div class="sqx">'+sv('srch')+'<input id="q" type="search" value="'+esc(qry)+'" placeholder="검색  ( / 키 )" autocomplete="off" aria-label="검색"></div>'+(DATA?'<span class="syn">메일 갱신 '+esc(DATA.generated)+'</span>':'')+(briefOk()?'<button class="ibt" data-act="brief" title="오늘의 브리핑" aria-label="오늘의 브리핑">'+sv('sun')+'</button>':'')+'<button class="ibt" data-act="rf" title="메일 새로 가져오기" aria-label="새로고침">'+sv('ref')+'</button><button class="pbt" data-act="open">'+sv('plus')+'할 일 추가</button>'+(/MailTodoApp\/3/.test(navigator.userAgent)?'<span class="wsep"></span><div class="wc"><button data-act="wmin" title="최소화" aria-label="최소화"><svg viewBox="0 0 16 16"><path d="M3 8.5h10"/></svg></button><button data-act="wmax" title="최대화" aria-label="최대화"><svg class="s1" viewBox="0 0 16 16"><rect x="3.2" y="3.2" width="9.6" height="9.6" rx="1.8"/></svg><svg class="s2" viewBox="0 0 16 16"><rect x="2.8" y="5.4" width="7.8" height="7.8" rx="1.6"/><path d="M5.6 5.4V4.6a1.6 1.6 0 0 1 1.6-1.6h4.2A1.6 1.6 0 0 1 13 4.6v4.2a1.6 1.6 0 0 1-1.6 1.6h-.8"/></svg></button><button data-act="wcls" class="x" title="닫기" aria-label="닫기"><svg viewBox="0 0 16 16"><path d="M3.8 3.8l8.4 8.4M12.2 3.8l-8.4 8.4"/></svg></button></div>':'')+'</div>';
 }
 function segHtml(home){return '<div class="sg" role="group" aria-label="보기 방식"><button data-act="view" data-id="home">'+sv('dash')+'대시보드</button><button data-act="lay" data-id="list" class="'+(!home&&lay==='list'?'on':'')+'">'+sv('all')+'목록</button><button data-act="lay" data-id="board" class="'+(!home&&lay!=='list'?'on':'')+'">'+sv('board')+'보드</button></div>';}
 function visibleList(all){
@@ -1209,6 +1234,7 @@ app.addEventListener('click',function(e){
   else if(act==='pm'){pmOpen=true;render();setTimeout(function(){var x=document.getElementById('pm-n');if(x)x.focus();},30);}
   else if(act==='pmx'){pmOpen=false;render();}
   else if(act==='man'){manOpen=true;render();}
+  else if(act==='brief'){briefShow();}
   else if(act==='wmin'||act==='wmax'||act==='wcls'){console.log('mtwin:'+act);}
   else if(act==='rf'){var rb=e.target.closest('button');if(rb){rb.classList.add('spin');rb.disabled=true;}
     if(/MailTodoApp\/3/.test(navigator.userAgent)){window.open('mailtodo-refresh://now');setTimeout(function(){(window.top||window).location.reload();},150000);}
@@ -1294,7 +1320,7 @@ document.addEventListener('keydown',function(e){
 });
 window.__mtOpen=function(){if(formOpen||pmOpen||manOpen||fbOpen||detOpen)return;formOpen=true;render();setTimeout(function(){var x=document.getElementById('f-title');if(x)x.focus();},30);};
 document.addEventListener('change',function(e){if(e.target.id!=='rp')return;var id=e.target.getAttribute('data-id'),v=e.target.value;manual.forEach(function(q){if(q.id===id){q.rep=v;if(v&&q.due)q.rd=new Date(q.due+'T00:00:00').getDate();q.spawned=false;}});save('mt_manual',manual);render();});
-setInterval(function(){var a=document.activeElement;if(!qry&&!formOpen&&!pmOpen&&!manOpen&&!fbOpen&&!detOpen&&!(a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&a.value))))(window.top||window).location.reload();},300000);
+setInterval(function(){var a=document.activeElement;if(!document.querySelector('.brf-o')&&!qry&&!formOpen&&!pmOpen&&!manOpen&&!fbOpen&&!detOpen&&!(a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&a.value))))(window.top||window).location.reload();},300000);
 (function(){var tp=null;function hide(){if(tp){tp.remove();tp=null;}}
 app.addEventListener('mouseover',function(e){var b=e.target.closest&&e.target.closest('.sb [data-tip]');hide();if(!b||window.innerWidth>1000)return;var r=b.getBoundingClientRect();tp=document.createElement('div');tp.className='sbtip';tp.textContent=b.getAttribute('data-tip');document.body.appendChild(tp);tp.style.left=(r.right+10)+'px';tp.style.top=(r.top+r.height/2-22)+'px';});
 app.addEventListener('mouseout',function(e){var n=e.relatedTarget;if(!n||!n.closest||!n.closest('.sb [data-tip]'))hide();});
@@ -1307,6 +1333,38 @@ app.addEventListener('click',hide);})();
     window.addEventListener('mouseup',up,true);window.addEventListener('blur',up,true);},true);
   document.addEventListener('dblclick',function(e){if(okT(e.target))console.log('mtwin:wmax');},true);
 })();
+
+/* morning brief popup: BRIEF={date,text} is put in by MailTodo.ps1 from Claude's morning-brief.txt (never stored in this repository) */
+function briefOk(){return !!(BRIEF&&BRIEF.text&&BRIEF.date===today());}
+function briefShow(){
+  if(!briefOk()||document.querySelector('.brf-o'))return;
+  var E=function(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n;};
+  var o=E('div','brf-o'),w=E('div','brf-w'),c=E('div','brf-c');
+  c.setAttribute('role','dialog');c.setAttribute('aria-modal','true');c.setAttribute('aria-label','오늘의 브리핑');
+  var d=new Date(BRIEF.date+'T00:00:00'),dl=(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+'일월화수목금토'.charAt(d.getDay())+')';
+  var h=E('div','brf-h'),ic=E('div','cfi');ic.innerHTML=sv('sun');var ht=E('div');ht.appendChild(E('h3',null,'오늘의 브리핑'));ht.appendChild(E('small',null,dl+' · Claude'));h.appendChild(ic);h.appendChild(ht);
+  var b=E('div','brf-b'),n=0,first=true;
+  String(BRIEF.text).replace(/\r/g,'').split(/\n\s*\n/).forEach(function(par){
+    var ls=par.split('\n').filter(function(l){return l.trim();});if(!ls.length)return;
+    if(/^\s*■/.test(ls[0])){
+      var it=E('div','brf-i'),nn=E('span','brf-n',String(++n)),bx=E('div');
+      bx.appendChild(E('strong',null,ls[0].replace(/^\s*■\s*/,'')));
+      if(ls.length>1)bx.appendChild(E('p',null,ls.slice(1).map(function(l){return l.trim();}).join('\n')));
+      it.appendChild(nn);it.appendChild(bx);b.appendChild(it);
+    }else if(first&&ls.length>1){
+      var p=E('div','brf-p lead');p.appendChild(E('b',null,ls[0].trim()));p.appendChild(document.createTextNode(ls.slice(1).join('\n')));b.appendChild(p);
+    }else b.appendChild(E('div','brf-p',ls.join('\n')));
+    first=false;
+  });
+  var f=E('div','brf-f'),fb=E('div','cfb'),ok=E('button','ok','확인');ok.type='button';fb.appendChild(ok);f.appendChild(fb);
+  var x=E('button','dt-x');x.type='button';x.title='닫기 (Esc)';x.setAttribute('aria-label','닫기');x.innerHTML=sv('x');
+  c.appendChild(h);c.appendChild(b);c.appendChild(f);w.appendChild(x);w.appendChild(c);o.appendChild(w);
+  function close(){save('mt_brief',BRIEF.date);document.removeEventListener('keydown',kd,true);o.remove();}
+  function kd(e){if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();e.stopPropagation();close();}}
+  o.addEventListener('click',function(e){if(e.target===o||e.target===ok||x.contains(e.target))close();});
+  document.addEventListener('keydown',kd,true);document.body.appendChild(o);ok.focus();
+}
+if(briefOk()&&load('mt_brief','')!==BRIEF.date)setTimeout(briefShow,400);
 </script>
 </body>
 </html>
