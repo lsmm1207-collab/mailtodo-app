@@ -668,29 +668,56 @@ html.dark .ph.phh .sg button.on{box-shadow:0 0 0 1px rgba(120,170,255,.35),0 2px
 .sbu .sbn{font-size:15px;font-weight:700;letter-spacing:-.1px}
 .sbu small{font-size:12px;font-weight:500;letter-spacing:.1px;color:#93A3B8}
 
-/* morning brief popup (Claude) */
-.brf-o{position:fixed;inset:0;background:rgba(9,30,66,.45);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;z-index:100000;animation:cff .15s ease;padding:16px}
-.brf-w{position:relative;width:min(640px,100%);max-height:88vh;display:flex}
-.brf-c{background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(9,30,66,.35);width:100%;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;animation:brfu .2s ease}
-@keyframes brfu{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
-.brf-h{display:flex;align-items:center;gap:14px;padding:22px 26px 16px;border-bottom:1px solid #E9ECF1}
-.brf-h .cfi{margin:0;flex:none;width:46px;height:46px;border-radius:13px}
-.brf-h .cfi svg{width:24px;height:24px}
-.brf-h h3{margin:0;font-size:19px;font-weight:800;color:#172B4D;line-height:1.3}
-.brf-h small{display:block;font-size:13px;color:#626F86;margin-top:2px;font-weight:500}
-.brf-b{overflow:auto;padding:18px 26px 8px;font-size:14.5px;line-height:1.65;color:#172B4D;user-select:text;-webkit-user-select:text}
-.brf-p{margin:0 0 14px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
-.brf-p.lead{font-size:15px}.brf-p.lead b{display:block;font-size:16px;font-weight:700;margin-bottom:2px}
-.brf-i{display:flex;gap:12px;background:#F7F8F9;border:1px solid #E9ECF1;border-left:4px solid #0C66E4;border-radius:10px;padding:12px 14px;margin:0 0 10px}
-.brf-n{flex:none;width:24px;height:24px;border-radius:7px;background:#E9F2FF;color:#0747A6;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
-.brf-i strong{display:block;font-size:15px;font-weight:700;color:#172B4D;line-height:1.45}
-.brf-i p{margin:4px 0 0;font-size:14px;color:#44546F;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
-.brf-f{padding:14px 26px 22px;display:flex;justify-content:flex-end}
-.brf-f .cfb{width:180px}
+/* morning brief popup (Claude) v2: weather strip, item cards, notes */
+.brf-o{position:fixed;inset:0;background:rgba(9,30,66,.5);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;z-index:100000;animation:cff .15s ease;padding:20px}
+.brf-w{position:relative;width:min(720px,100%);max-height:90vh;display:flex}
+.brf-c{background:#fff;border-radius:20px;box-shadow:0 24px 70px rgba(9,30,66,.38);width:100%;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;animation:brfu .22s ease}
+@keyframes brfu{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.brf-hero{position:relative;flex:none;color:#fff;background:radial-gradient(120% 140% at 100% 0,#1D5FD0 0,#0F2F66 42%,#0B1220 78%);padding:22px 28px 20px;overflow:hidden}
+.brf-top{display:flex;align-items:flex-start;gap:18px}
+.brf-ttl{flex:1;min-width:0}
+.brf-ttl small{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#9DC1FF;letter-spacing:.01em}
+.brf-ttl small svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.brf-ttl h3{margin:6px 0 0;font-size:26px;font-weight:800;line-height:1.15;color:#fff;letter-spacing:-.4px}
+.brf-ttl p{margin:8px 0 0;font-size:14.5px;line-height:1.55;color:#C9D7EE;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-wrap}
+.brf-ttl p b{display:block;color:#fff;font-size:15px;margin-bottom:2px}
+.brf-wx{flex:none;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 16px 10px 10px}
+.brf-wx .ico{width:52px;height:52px;flex:none}
+.brf-wx .ico svg{width:100%;height:100%;display:block}
+.brf-wx .tp{font-size:24px;font-weight:800;line-height:1.1;white-space:nowrap;letter-spacing:-.3px}
+.brf-wx .tp i{font-style:normal;color:#9DB0CC;font-weight:600;margin:0 3px}
+.brf-wx .tp .lo{color:#8FC2FF}.brf-wx .tp .hi{color:#FFC98F}
+.brf-wx .lb{font-size:12px;color:#9DB0CC;margin-top:3px;white-space:nowrap}
+.brf-tips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.brf-tip{display:flex;align-items:flex-start;gap:8px;background:rgba(255,255,255,.1);border-radius:10px;padding:8px 12px;font-size:13.5px;line-height:1.5;color:#E8EEF8;word-break:keep-all;overflow-wrap:anywhere;flex:1 1 260px}
+.brf-tip svg{width:16px;height:16px;flex:none;margin-top:2px;fill:none;stroke:#FFD36B;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brf-wx .lb.s{margin-top:1px;color:#C9D7EE}
+.brf-b{overflow:auto;padding:20px 28px 6px;color:#172B4D;user-select:text;-webkit-user-select:text;background:#F7F8F9}
+.brf-sh{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;font-weight:700;color:#44546F}
+.brf-sh em{font-style:normal;background:#0C66E4;color:#fff;font-size:11.5px;min-width:20px;height:20px;padding:0 6px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center}
+.brf-i{display:flex;gap:14px;background:#fff;border:1px solid #DCDFE4;border-radius:14px;padding:14px 16px;margin:0 0 10px;box-shadow:0 1px 2px rgba(9,30,66,.06);animation:brfi .3s ease both}
+@keyframes brfi{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.brf-n{flex:none;width:28px;height:28px;border-radius:9px;background:#E9F2FF;color:#0747A6;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.brf-i .bx{flex:1;min-width:0}
+.brf-i strong{display:block;font-size:15.5px;font-weight:700;color:#172B4D;line-height:1.45;margin-top:3px;word-break:keep-all;overflow-wrap:anywhere}
+.brf-i p{margin:5px 0 0;font-size:14px;line-height:1.6;color:#44546F;word-break:keep-all;overflow-wrap:anywhere}
+.brf-a{display:flex;gap:8px;align-items:flex-start;margin-top:9px;background:#E9F2FF;color:#0747A6;border-radius:9px;padding:8px 11px;font-size:13.5px;font-weight:600;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.brf-a svg{width:15px;height:15px;flex:none;margin-top:3px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.brf-p{margin:0 0 12px;font-size:14.5px;line-height:1.65;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.brf-nt{margin:14px 0 14px;padding:12px 16px;border-radius:12px;background:#fff;border:1px dashed #C7CDD6}
+.brf-nt .brf-sh{margin-bottom:6px;color:#626F86}
+.brf-nt ul{margin:0;padding:0;list-style:none}
+.brf-nt li{position:relative;padding-left:14px;margin:4px 0;font-size:13.5px;line-height:1.6;color:#44546F;word-break:keep-all;overflow-wrap:anywhere}
+.brf-nt li:before{content:"";position:absolute;left:2px;top:.68em;width:5px;height:5px;border-radius:50%;background:#8590A2}
+.brf-f{flex:none;padding:14px 28px 18px;display:flex;align-items:center;gap:12px;border-top:1px solid #E9ECF1;background:#fff}
+.brf-f .hint{flex:1;font-size:12.5px;color:#8590A2}
+.brf-f .cfb{width:170px}
 .brf-w .dt-x{position:absolute;right:-12px;top:-12px;width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,#fff,#EEF3FB);color:#44546F;border:1px solid #D5DEEC;box-shadow:0 6px 16px rgba(9,30,66,.30);z-index:5;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .15s,color .15s}
 .brf-w .dt-x:hover{background:#E5493A;border-color:#E5493A;color:#fff;transform:rotate(90deg) scale(1.06)}
 .brf-w .dt-x svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-html.dark .brf-f .ok{filter:invert(1) hue-rotate(180deg)}
+@media(max-width:620px){.brf-top{flex-direction:column}.brf-wx{align-self:stretch}.brf-hero,.brf-b,.brf-f{padding-left:18px;padding-right:18px}}
+@media(prefers-reduced-motion:reduce){.brf-c,.brf-i,.brf-o{animation:none}}
+html.dark .brf-hero,html.dark .brf-f .ok{filter:invert(1) hue-rotate(180deg)}
 </style>
 </head>
 <body>
@@ -698,7 +725,7 @@ html.dark .brf-f .ok{filter:invert(1) hue-rotate(180deg)}
 <script>
 const DATA = /*__DATA__*/null;
 const BRIEF = /*__BRIEF__*/null;
-const TVER='202612171030';
+const TVER='202612181000';
 (function(){try{if(window.top!==window)return;fetch('https://raw.githubusercontent.com/lsmm1207-collab/mailtodo-app/main/template.html?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(s){var m=s.match(/const TVER='(\d+)'/);if(!m||m[1]<=TVER||s.length<20000||s.indexOf('/*__DATA__'+'*/null')<0)return;var j=JSON.stringify(DATA).replace(/</g,'\\u003c');s=s.replace('/*__DATA__'+'*/null',function(){return j;});if(BRIEF){var bj=JSON.stringify(BRIEF).replace(/</g,'\\u003c');s=s.replace('/*__BRIEF__'+'*/null',function(){return bj;});}var bo=document.querySelector('.brf-o');if(bo)bo.remove();var f=document.createElement('iframe');f.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;border:0;background:#fff;z-index:99999';f.srcdoc=s;document.body.appendChild(f);}).catch(function(){});}catch(e){}})();
 const CHASE = (DATA && DATA.chaseDays) || 4;
 const app = document.getElementById('app');
@@ -1336,29 +1363,102 @@ app.addEventListener('click',hide);})();
 
 /* morning brief popup: BRIEF={date,text} is put in by MailTodo.ps1 from Claude's morning-brief.txt (never stored in this repository) */
 function briefOk(){return !!(BRIEF&&BRIEF.text&&BRIEF.date===today());}
+/* splits the plain-text brief into weather / lead / items / notes; works for older files too (any part may be missing) */
+function briefParse(text){
+  var r={wx:null,lead:[],items:[],notes:[]},seen=false;
+  String(text).replace(/\r/g,'').split(/\n\s*\n/).forEach(function(par){
+    var ls=par.split('\n').map(function(l){return l.trim();}).filter(Boolean);if(!ls.length)return;
+    if(/^■/.test(ls[0])){seen=true;r.items.push({t:ls[0].replace(/^■\s*/,''),b:ls.slice(1).join(' ')});return;}
+    var all=ls.join(' ');
+    if(/^참고\s*[:：]/.test(all)){r.notes=r.notes.concat(briefSen(all.replace(/^참고\s*[:：]\s*/,'')));return;}
+    if(!seen&&!r.wx&&/-?\d+(\.\d+)?\s*°/.test(all)){r.wx=briefWx(all);return;}
+    if(seen)r.notes=r.notes.concat(briefSen(all));else r.lead.push(ls);
+  });
+  return r;
+}
+function briefSen(s){return String(s).split(/(?<=[.!?])\s+(?=\S)/).map(function(x){return x.trim();}).filter(Boolean);}
+function briefWx(s){
+  var num=function(re){var m=s.match(re);return m?m[1]:null;};
+  var lo=num(/(?:아침|최저)[^0-9°-]{0,6}(-?\d+(?:\.\d+)?)\s*°/),hi=num(/(?:낮|최고)[^0-9°-]{0,6}(-?\d+(?:\.\d+)?)\s*°/);
+  if(lo==null||hi==null){var a=(s.match(/-?\d+(?:\.\d+)?(?=\s*°)/g)||[]).map(Number);if(a.length>=2){lo=String(Math.min.apply(null,a));hi=String(Math.max.apply(null,a));}else if(a.length){hi=String(a[0]);}}
+  var rain=num(/(\d{1,3})\s*%/),place=num(/^오늘\s+([가-힣]{2,6})(?:은|는)\s/),sky=[];
+  if(/맑/.test(s))sky.push('맑음');if(/구름/.test(s))sky.push('구름 많음');else if(/흐[리림려]/.test(s))sky.push('흐림');
+  var snow=/눈이|눈 소식|눈 예보|눈발/.test(s),wet=/비가 (와|오|내)|소나기|비 소식|비 예보/.test(s)||(rain&&+rain>=60);
+  if(snow)sky.push('눈');else if(wet)sky.push('비');
+  var ico=snow?'snow':wet?'rain':(/맑/.test(s)&&/구름|흐[리림려]/.test(s))?'part':/구름|흐[리림려]/.test(s)?'cloud':'sun';
+  var tips=briefSen(s).filter(function(x){return !(/-?\d+\s*°/.test(x)&&!/세요|하시|챙기/.test(x));});
+  return {lo:lo,hi:hi,rain:rain,place:place,sky:sky.join(' → '),ico:ico,tips:tips,raw:s};
+}
+var BRF_WX={
+  sun:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="11" fill="#FFC53D"/><g stroke="#FFC53D" stroke-width="3.2" stroke-linecap="round"><path d="M28 6v5M28 45v5M6 28h5M45 28h5M12.4 12.4l3.6 3.6M40 40l3.6 3.6M12.4 43.6l3.6-3.6M40 16l3.6-3.6"/></g></svg>',
+  part:'<svg viewBox="0 0 56 56"><circle cx="21" cy="20" r="9" fill="#FFC53D"/><g stroke="#FFC53D" stroke-width="2.8" stroke-linecap="round"><path d="M21 4v4M5 20h4M9.7 8.7l2.8 2.8M32.3 8.7l-2.8 2.8"/></g><path d="M18 46h24a9 9 0 0 0 0-18 12 12 0 0 0-22.6 3.4A7.4 7.4 0 0 0 18 46z" fill="#EAF2FF"/></svg>',
+  cloud:'<svg viewBox="0 0 56 56"><path d="M15 44h26a10 10 0 0 0 0-20 13 13 0 0 0-24.6 3.6A8.2 8.2 0 0 0 15 44z" fill="#DCE7F7"/></svg>',
+  rain:'<svg viewBox="0 0 56 56"><path d="M15 36h26a10 10 0 0 0 0-20 13 13 0 0 0-24.6 3.6A8.2 8.2 0 0 0 15 36z" fill="#DCE7F7"/><g stroke="#5AA2FF" stroke-width="3" stroke-linecap="round"><path d="M20 42l-2 6M29 42l-2 6M38 42l-2 6"/></g></svg>',
+  snow:'<svg viewBox="0 0 56 56"><path d="M15 36h26a10 10 0 0 0 0-20 13 13 0 0 0-24.6 3.6A8.2 8.2 0 0 0 15 36z" fill="#DCE7F7"/><g fill="#fff"><circle cx="19" cy="45" r="2.4"/><circle cx="28" cy="48" r="2.4"/><circle cx="37" cy="45" r="2.4"/></g></svg>'};
+var BRF_I={
+  umb:'<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v7a2 2 0 0 1-4 0M12 3v0"/>',
+  coat:'<path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/>',
+  drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+  wind:'<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  go:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>'};
+function briefIco(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+BRF_I[n]+'</svg>';}
 function briefShow(){
   if(!briefOk()||document.querySelector('.brf-o'))return;
   var E=function(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n;};
+  var P=briefParse(BRIEF.text);
   var o=E('div','brf-o'),w=E('div','brf-w'),c=E('div','brf-c');
   c.setAttribute('role','dialog');c.setAttribute('aria-modal','true');c.setAttribute('aria-label','오늘의 브리핑');
-  var d=new Date(BRIEF.date+'T00:00:00'),dl=(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+'일월화수목금토'.charAt(d.getDay())+')';
-  var h=E('div','brf-h'),ic=E('div','cfi');ic.innerHTML=sv('sun');var ht=E('div');ht.appendChild(E('h3',null,'오늘의 브리핑'));ht.appendChild(E('small',null,dl+' · Claude'));h.appendChild(ic);h.appendChild(ht);
-  var b=E('div','brf-b'),n=0,first=true;
-  String(BRIEF.text).replace(/\r/g,'').split(/\n\s*\n/).forEach(function(par){
-    var ls=par.split('\n').filter(function(l){return l.trim();});if(!ls.length)return;
-    if(/^\s*■/.test(ls[0])){
-      var it=E('div','brf-i'),nn=E('span','brf-n',String(++n)),bx=E('div');
-      bx.appendChild(E('strong',null,ls[0].replace(/^\s*■\s*/,'')));
-      if(ls.length>1)bx.appendChild(E('p',null,ls.slice(1).map(function(l){return l.trim();}).join('\n')));
-      it.appendChild(nn);it.appendChild(bx);b.appendChild(it);
-    }else if(first&&ls.length>1){
-      var p=E('div','brf-p lead');p.appendChild(E('b',null,ls[0].trim()));p.appendChild(document.createTextNode(ls.slice(1).join('\n')));b.appendChild(p);
-    }else b.appendChild(E('div','brf-p',ls.join('\n')));
-    first=false;
-  });
-  var f=E('div','brf-f'),fb=E('div','cfb'),ok=E('button','ok','확인');ok.type='button';fb.appendChild(ok);f.appendChild(fb);
+  var d=new Date(BRIEF.date+'T00:00:00'),dl=(d.getMonth()+1)+'월 '+d.getDate()+'일 '+'일월화수목금토'.charAt(d.getDay())+'요일';
+  /* hero: date, lead line, weather */
+  var hero=E('div','brf-hero'),top=E('div','brf-top'),tt=E('div','brf-ttl'),sm=E('small');
+  sm.innerHTML=briefIco('sun');sm.appendChild(document.createTextNode('오늘의 브리핑 · Claude'));
+  tt.appendChild(sm);tt.appendChild(E('h3',null,dl));
+  P.lead.forEach(function(ls){var p=E('p');if(ls.length>1){p.appendChild(E('b',null,ls[0]));p.appendChild(document.createTextNode(ls.slice(1).join('\n')));}else p.textContent=ls[0];tt.appendChild(p);});
+  top.appendChild(tt);
+  var wx=P.wx;
+  if(wx&&wx.hi!=null){
+    var wb=E('div','brf-wx'),ic=E('div','ico'),wt=E('div'),tp=E('div','tp');ic.innerHTML=BRF_WX[wx.ico];
+    if(wx.lo!=null){tp.appendChild(E('span','lo',wx.lo+'°'));tp.appendChild(E('i',null,'/'));}
+    tp.appendChild(E('span','hi',wx.hi+'°'));wt.appendChild(tp);
+    wt.appendChild(E('div','lb',[wx.lo!=null?'아침 / 낮':'',wx.place].filter(Boolean).join(' · ')));
+    var l2=[wx.sky,wx.rain!=null?'강수 '+wx.rain+'%':''].filter(Boolean).join(' · ');if(l2)wt.appendChild(E('div','lb s',l2));
+    wb.appendChild(ic);wb.appendChild(wt);top.appendChild(wb);
+  }
+  hero.appendChild(top);
+  if(wx){
+    var tips=E('div','brf-tips');
+    if(wx.hi==null){var t0=E('div','brf-tip');t0.innerHTML=briefIco('info');t0.appendChild(document.createTextNode(wx.raw));tips.appendChild(t0);}
+    else{
+      wx.tips.forEach(function(s){var k=/우산|비|소나기/.test(s)?'umb':/입으|외투|옷|따뜻|추위|쌀쌀/.test(s)?'coat':/건조|보습|물을|가습/.test(s)?'drop':/바람/.test(s)?'wind':'info';var t=E('div','brf-tip');t.innerHTML=briefIco(k);t.appendChild(document.createTextNode(s));tips.appendChild(t);});
+    }
+    if(tips.childNodes.length)hero.appendChild(tips);
+  }
+  /* body: item cards, notes */
+  var b=E('div','brf-b');
+  if(P.items.length){
+    var sh=E('div','brf-sh','오늘 챙길 일');sh.appendChild(E('em',null,String(P.items.length)));b.appendChild(sh);
+    P.items.forEach(function(it,i){
+      var card=E('div','brf-i'),bx=E('div','bx');card.style.animationDelay=(60+i*50)+'ms';
+      bx.appendChild(E('strong',null,it.t));
+      var ss=briefSen(it.b),act=[],ctx=[];
+      ss.forEach(function(s){(/권해요|하세요|보내세요|해 두세요|시면 돼요|차례예요|챙기세요|확인해 보세요|드리세요|주세요/.test(s)?act:ctx).push(s);});
+      if(!act.length&&ss.length>1)act.push(ctx.pop());
+      if(ctx.length)bx.appendChild(E('p',null,ctx.join(' ')));
+      if(act.length){var a=E('div','brf-a');a.innerHTML=briefIco('go');a.appendChild(document.createTextNode(act.join(' ')));bx.appendChild(a);}
+      card.appendChild(E('span','brf-n',String(i+1)));card.appendChild(bx);b.appendChild(card);
+    });
+  }
+  if(P.notes.length){
+    var nt=E('div','brf-nt'),ul=E('ul');nt.appendChild(E('div','brf-sh','참고'));
+    P.notes.forEach(function(s){ul.appendChild(E('li',null,s));});nt.appendChild(ul);b.appendChild(nt);
+  }
+  if(!b.childNodes.length)b.appendChild(E('div','brf-p',String(BRIEF.text)));
+  var f=E('div','brf-f'),fb=E('div','cfb'),ok=E('button','ok','확인');ok.type='button';fb.appendChild(ok);
+  f.appendChild(E('div','hint','상단의 해 아이콘으로 다시 볼 수 있어요'));f.appendChild(fb);
   var x=E('button','dt-x');x.type='button';x.title='닫기 (Esc)';x.setAttribute('aria-label','닫기');x.innerHTML=sv('x');
-  c.appendChild(h);c.appendChild(b);c.appendChild(f);w.appendChild(x);w.appendChild(c);o.appendChild(w);
+  c.appendChild(hero);c.appendChild(b);c.appendChild(f);w.appendChild(x);w.appendChild(c);o.appendChild(w);
   function close(){save('mt_brief',BRIEF.date);document.removeEventListener('keydown',kd,true);o.remove();}
   function kd(e){if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();e.stopPropagation();close();}}
   o.addEventListener('click',function(e){if(e.target===o||e.target===ok||x.contains(e.target))close();});
